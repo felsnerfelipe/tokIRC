@@ -19,6 +19,7 @@
 .extern LastInputSize
 .extern LastReadSize
 .extern WriteToServer 
+.extern CloseSocket
 
 # local variable
 .section .data
@@ -69,6 +70,8 @@ CheckIfCommand:
             cmp rax,0
             jz .writeToServer 
             
+            call HandleQuit
+
             .writeToServer:
 			    call WriteToServer
 
@@ -76,6 +79,42 @@ CheckIfCommand:
 		ret
 
 #functions to handle specific commands
+
+HandleQuit:
+# function that, if it detects the Quit command, will send a quit command and 
+# terminate the program.
+
+    #get pointer to UserBuffer String
+    lea esi, [rip + UserBuffer]  
+
+    # part that copies and upper-cases the string onto edi
+    xor edi, edi
+    mov rcx, 4
+    .loopUpperCaseQuit:
+        inc esi
+        shl edi, 8 
+        mov al, BYTE PTR [esi]
+        cmp al, 0x5B
+        jg .decrementQuit
+        jmp .loopBackQuit
+    .decrementQuit:
+        sub al, 0x20
+        mov dil, al 
+    .loopBackQuit:
+        loop .loopUpperCaseQuit
+
+    #check if edi has "QUIT" in it
+    cmp edi, 0x51554954
+    mov rax, 1 # return status
+    jne .dontQuit
+        
+        call WriteToServer  
+        call CloseSocket
+        call ExitAltScreen
+        exit 0
+
+    .dontQuit:
+    ret
 
 HandleJoin:
 # function that, if it detects the Join command, will change the current Channel
