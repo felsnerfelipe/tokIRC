@@ -11,6 +11,8 @@
 .global ClearTerminal
 .global ReadUserInput
 .global PrintData
+.global StartAltScreen
+.global ExitAltScreen
 
 .section .data
 
@@ -32,6 +34,8 @@
     StrClearBehind:   .byte 0x1b,'[','1','J'         # 4 bytes
     StrStorePos:      .byte 0x1b,' ','7'             # 3 bytes
     StrLoadPos:       .byte 0x1b,' ','8'             # 3 bytes
+    StrEnterAltScreen: .byte 0x1b, '[','?','1','0','4','9','h' #8 bytes 
+    StrExitAltScreen:  .byte 0x1b, '[','?','1','0','4','9','l' #8 bytes 
 
     #colors
     StrColorFBlack:   .byte 0x1B,'[','3','0','m'
@@ -156,6 +160,17 @@ GetSizeTerminal:
 	
 	ret
 	
+StartAltScreen:
+#function that starts alt screen
+
+    write 1, StrEnterAltScreen, 8
+    ret
+
+ExitAltScreen:
+#function that starts alt screen
+
+    write 1, StrExitAltScreen, 8
+    ret
 
 ClearTerminal:
 #function that prints ainsi escape to clean terminal
