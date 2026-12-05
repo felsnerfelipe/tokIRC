@@ -21,6 +21,7 @@
 .global ConnectErrorCheck
 
 .extern SocketFd
+.extern ExitAltScreen
 
 .section .text
 
@@ -38,6 +39,9 @@ CloseIfError:
 
 		.closeSocket:
 		
+            #switch back to old screen
+            call ExitAltScreen
+
 			#close socket
 			close [SocketFd]	
 							
@@ -57,6 +61,9 @@ SocketErrorCheck:
 
 		.ErrorFound:
 		
+            #switch back to old screen
+            call ExitAltScreen
+
 			#close socket
 			close [SocketFd]	
 						
@@ -77,6 +84,9 @@ ConnectErrorCheck:
 
 		.NotConnected:
 		
+            #switch back to old screen
+            call ExitAltScreen
+
 			#close socket
 			close [SocketFd]	
 						
@@ -96,6 +106,9 @@ WriteErrorCheck:
 
 		.couldNotWrite:
 		
+            #switch back to old screen
+            call ExitAltScreen
+
 			#close socket
 			close [SocketFd]	
 						
@@ -105,6 +118,9 @@ WriteErrorCheck:
 # ERROR -5
 WriteErrorNoAddress:
     
+    #switch back to old screen
+    call ExitAltScreen
+
     #close the app with error code
     exit -5
 

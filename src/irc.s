@@ -12,6 +12,7 @@
 .extern ClearTerminal
 .extern ReadUserInput
 .extern PrintData
+.extern StartAltScreen
 
 #error.s
 .extern CloseIfError
@@ -69,13 +70,11 @@
 
 	_start:
 
-	    #call GetSizeTerminal
-
-		#clean terminal
-		call ClearTerminal
-
 		call ReadArgs
 		
+        #switch to other screen
+        call StartAltScreen
+
 		#connect to server
 		call CreateSocket
 		call ConnectToAddress
