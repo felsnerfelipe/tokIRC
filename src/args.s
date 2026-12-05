@@ -49,6 +49,7 @@ ReadArgs:
 	pop rcx 
 	mov [argc], rcx
     dec rcx # to remove file name 
+    jz PrintHelpInfo
 
 	pop rax # useless (name of the file)
 
@@ -70,7 +71,7 @@ ReadArgs:
 
         # ifnot then it probably is the address 	
         cmp ax, 0x612D  
-        je .AddressFound
+        jne .AddressNotFound
 
         .AddressFound:
 
@@ -100,11 +101,13 @@ ReadArgs:
     push r10
 
     # check if address was found
-    cmp rsi, 0x1
+    mov rax, 0x01 
+    and rax, rsi
+    cmp rax, 0x01
     jne WriteErrorNoAddress
 
     #check if the port was found
-    cmp rsi, 0X2
+    #cmp rsi, 0X2
     
 
     ret
