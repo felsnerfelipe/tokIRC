@@ -26,10 +26,11 @@ TokIRC does not aim to be a feature-rich IRC client such as [weechat](https://we
 
 for the moment there is no real way of "installing" TokIRC, but you can compile directly from source!
 ```
-git clone https://github.com/felsnerfelipe/IRCletto.git
+git clone https://github.com/felsnerfelipe/tokIRC.git
+cd tokiIRC
 make 
 ```
-the executable should now be in the TokIRC/bin/ folder.
+the executable should now be in the tokIRC/bin/ folder.
 
 ## why?
 
