@@ -122,6 +122,69 @@ PrintHelpInfo:
 	# exit gracefully
 	exit 0
 
+PortStrToNumber:
+#function that converts the port numbers string to 
+# an actual number and
+
+    #TODO: test this
+
+    # pointer to argv
+    mov rdx, [argv]
+
+    # zero's out rax for use 
+    xor rax, rax
+
+    # 1 get the size of the string in rcx
+    
+    # get rdx to index -1
+    # of string
+    dec rdx
+
+    mov rcx, -1
+    #maximum number of digits in a port
+    .Loop:
+
+        # increment rcx for loop after
+        inc rcx
+
+        # increment pointer to string
+        # go to next character
+        inc rdx
+
+        #compare digit to end of string 
+        mov il, [rdx] 
+        cmp il, 0
+        jne .loop
+
+    # get pointer poiting to last digit
+    dec rcx    
+
+    # 2 convert the digits into actual values
+    #   and put that into rax
+    
+    # stores powers of ten
+    mov rsi, 1
+
+    .loopConvert:  
+
+        # get and convert from ascii to value
+        mov rax, [rdx]            
+        sub rax, '0'
+
+        #multiply by power of ten
+        imult rax, rsi 
+        imult rsi, 10 
+
+        #loop if not at end of string
+        loop .loopConvert
+
+    # 3 value is in rax, just put that in sockaddr.
+
+    # put the value of the port in sockaddr struct
+    mov WORD PTR [sockaddr + 4], ax
+    
+    ret
+
 
 IpToAdress:
 #function that takes argv string and puts it in sockaddr struct ip 
